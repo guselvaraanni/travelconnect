@@ -26,7 +26,7 @@ def create_app(config_name: str | None = None) -> OpenAPI:
             version="0.1.0",
             description=(
                 "Travel information aggregation API. "
-                "Phase 1 exposes health only; destination endpoints arrive later."
+                "Integrates Open-Meteo and countries.dev; destination routes arrive in Phase 3."
             ),
         ),
         doc_prefix="/docs",
