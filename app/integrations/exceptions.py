@@ -19,6 +19,10 @@ class ProviderTimeoutError(ProviderError):
 class ProviderUnavailableError(ProviderError):
     """The provider returned a transient failure (5xx, connection error)."""
 
+    def __init__(self, provider: str, message: str, *, retryable: bool = False) -> None:
+        self.retryable = retryable
+        super().__init__(provider, message)
+
 
 class ProviderResponseError(ProviderError):
     """The provider response could not be parsed or validated."""

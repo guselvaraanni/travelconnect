@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from flask import current_app
 from sqlalchemy import select
 
 from app.extensions import db
@@ -9,6 +10,7 @@ from app.integrations.exceptions import ProviderError
 from app.integrations.geocoding_provider import search_locations
 from app.models.destination import Destination, utc_now
 from app.schemas.geocoding_schema import GeoLocation
+from app.services.cache_service import get_cached, set_cached
 from app.services.history_service import (
     STATUS_NOT_FOUND,
     STATUS_PROVIDER_ERROR,
@@ -137,15 +139,26 @@ def resolve_destinations(city: str, *, count: int = DEFAULT_SEARCH_COUNT) -> lis
     query = normalize_city(city)
     safe_count = max(1, min(count, MAX_SEARCH_COUNT))
 
-    try:
-        matches = search_locations(query, count=safe_count)
-    except ProviderError as exc:
-        logger.warning(
-            "geocoding failed provider=%s reason=%s",
-            exc.provider,
-            exc.message,
+    cache_key = f"geocode:{query.lower()}:{safe_count}"
+    cached = get_cached(cache_key)
+    if cached is not None:
+        matches = [GeoLocation.model_validate(item) for item in cached]
+    else:
+        try:
+            matches = search_locations(query, count=safe_count)
+        except ProviderError as exc:
+            logger.warning(
+                "geocoding failed provider=%s reason=%s",
+                exc.provider,
+                exc.message,
+            )
+            raise GeocodingUnavailableError() from exc
+        set_cached(
+            cache_key,
+            [item.model_dump() for item in matches],
+            provider="open-meteo-geocoding",
+            ttl_seconds=int(current_app.config["CACHE_TTL_GEOCODING_SECONDS"]),
         )
-        raise GeocodingUnavailableError() from exc
 
     if not matches:
         raise DestinationNotFoundError(query)
