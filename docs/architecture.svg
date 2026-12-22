@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="920" viewBox="0 0 1280 920" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="960" viewBox="0 0 1280 960" role="img" aria-labelledby="title desc">
   <title id="title">TravelConnect architecture</title>
-  <desc id="desc">A client calls the Flask API. Services read PostgreSQL, call Open-Meteo and countries.dev, and return one normalized JSON response.</desc>
-  <rect width="1280" height="920" fill="#f4f7fb"/>
+  <desc id="desc">A client calls the Flask API. Services check PostgreSQL cache and stored destinations, call Open-Meteo and countries.dev when needed, and return one normalized JSON response.</desc>
+  <rect width="1280" height="960" fill="#f4f7fb"/>
   <text x="40" y="48" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="700">TravelConnect architecture</text>
   <text x="40" y="76" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="15">One client request. Three external providers. One normalized response.</text>
 
@@ -12,46 +12,44 @@
     </marker>
   </defs>
 
-  <!-- Client -->
   <rect x="40" y="180" width="170" height="130" rx="12" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
   <text x="125" y="220" text-anchor="middle" fill="#1d4e89" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">CLIENT</text>
   <text x="125" y="248" text-anchor="middle" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Browser, curl,</text>
-  <text x="125" y="268" text-anchor="middle" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">or Postman</text>
+  <text x="125" y="268" text-anchor="middle" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Postman, Swagger</text>
 
-  <!-- Routes -->
-  <rect x="280" y="130" width="230" height="250" rx="12" fill="#ffffff" stroke="#0b6e4f" stroke-width="2"/>
-  <text x="395" y="160" text-anchor="middle" fill="#0b6e4f" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">FLASK ROUTES</text>
-  <text x="300" y="190" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /destinations/search</text>
-  <text x="300" y="214" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /destinations/summary</text>
-  <text x="300" y="238" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /destinations/{id}</text>
-  <text x="300" y="262" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">POST/GET/DELETE saved</text>
-  <text x="300" y="286" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /search-history</text>
-  <text x="300" y="310" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /health</text>
-  <text x="300" y="348" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Validate input. Choose status.</text>
+  <rect x="280" y="120" width="230" height="270" rx="12" fill="#ffffff" stroke="#0b6e4f" stroke-width="2"/>
+  <text x="395" y="150" text-anchor="middle" fill="#0b6e4f" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">FLASK ROUTES</text>
+  <text x="300" y="180" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /destinations/search</text>
+  <text x="300" y="204" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /destinations/summary</text>
+  <text x="300" y="228" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /destinations/{id}</text>
+  <text x="300" y="252" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">POST/GET/DELETE saved</text>
+  <text x="300" y="276" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /search-history</text>
+  <text x="300" y="300" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /health</text>
+  <text x="300" y="324" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="13">GET /docs</text>
+  <text x="300" y="362" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Validate input. Choose status.</text>
 
-  <!-- Services -->
-  <rect x="580" y="130" width="240" height="250" rx="12" fill="#ffffff" stroke="#9a6700" stroke-width="2"/>
-  <text x="700" y="160" text-anchor="middle" fill="#9a6700" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">SERVICES</text>
-  <text x="600" y="194" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">aggregation_service</text>
-  <text x="600" y="222" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">destination_service</text>
-  <text x="600" y="250" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">weather_service</text>
-  <text x="600" y="278" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">country_service</text>
-  <text x="600" y="348" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Business rules live here.</text>
+  <rect x="580" y="120" width="240" height="270" rx="12" fill="#ffffff" stroke="#9a6700" stroke-width="2"/>
+  <text x="700" y="150" text-anchor="middle" fill="#9a6700" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">SERVICES</text>
+  <text x="600" y="182" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">aggregation_service</text>
+  <text x="600" y="208" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">destination_service</text>
+  <text x="600" y="234" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">weather_service</text>
+  <text x="600" y="260" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">country_service</text>
+  <text x="600" y="286" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">cache_service</text>
+  <text x="600" y="312" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">history / saved places</text>
+  <text x="600" y="362" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Business rules live here.</text>
 
-  <!-- Integrations -->
   <rect x="890" y="110" width="180" height="78" rx="10" fill="#ffffff" stroke="#5b3cc4" stroke-width="2"/>
   <text x="980" y="142" text-anchor="middle" fill="#5b3cc4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">geocoding_provider</text>
-  <text x="980" y="164" text-anchor="middle" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">timeouts and errors</text>
+  <text x="980" y="164" text-anchor="middle" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">timeouts and retries</text>
 
   <rect x="890" y="206" width="180" height="78" rx="10" fill="#ffffff" stroke="#5b3cc4" stroke-width="2"/>
   <text x="980" y="238" text-anchor="middle" fill="#5b3cc4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">weather_provider</text>
-  <text x="980" y="260" text-anchor="middle" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">timeouts and errors</text>
+  <text x="980" y="260" text-anchor="middle" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">timeouts and retries</text>
 
   <rect x="890" y="302" width="180" height="78" rx="10" fill="#ffffff" stroke="#5b3cc4" stroke-width="2"/>
   <text x="980" y="334" text-anchor="middle" fill="#5b3cc4" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">country_provider</text>
-  <text x="980" y="356" text-anchor="middle" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">timeouts and errors</text>
+  <text x="980" y="356" text-anchor="middle" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">timeouts and retries</text>
 
-  <!-- External APIs -->
   <rect x="1100" y="110" width="148" height="78" rx="10" fill="#e7f6f8" stroke="#0f6f8a" stroke-width="2"/>
   <text x="1174" y="140" text-anchor="middle" fill="#0f6f8a" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">Open-Meteo</text>
   <text x="1174" y="160" text-anchor="middle" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Geocoding</text>
@@ -64,7 +62,6 @@
   <text x="1174" y="334" text-anchor="middle" fill="#0f6f8a" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700">countries.dev</text>
   <text x="1174" y="354" text-anchor="middle" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="12">Country data</text>
 
-  <!-- Arrows -->
   <line x1="210" y1="245" x2="274" y2="245" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="510" y1="245" x2="574" y2="245" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="820" y1="160" x2="884" y2="149" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
@@ -74,23 +71,23 @@
   <line x1="1070" y1="245" x2="1094" y2="245" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
   <line x1="1070" y1="341" x2="1094" y2="341" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Database -->
-  <rect x="280" y="460" width="540" height="180" rx="12" fill="#ffffff" stroke="#9f2d4a" stroke-width="2"/>
-  <text x="550" y="492" text-anchor="middle" fill="#9f2d4a" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">POSTGRESQL</text>
-  <text x="310" y="528" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">destinations</text>
-  <text x="470" y="528" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">saved_destinations</text>
-  <text x="310" y="560" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">search_history</text>
-  <text x="470" y="560" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">external_cache</text>
-  <text x="310" y="602" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Stable places are stored. Weather and country payloads are cached with an expiry time.</text>
-  <line x1="700" y1="380" x2="700" y2="454" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="620" y1="460" x2="620" y2="386" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect x="280" y="450" width="540" height="190" rx="12" fill="#ffffff" stroke="#9f2d4a" stroke-width="2"/>
+  <text x="550" y="482" text-anchor="middle" fill="#9f2d4a" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">POSTGRESQL</text>
+  <text x="310" y="518" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">destinations</text>
+  <text x="470" y="518" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">saved_destinations</text>
+  <text x="310" y="550" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">search_history</text>
+  <text x="470" y="550" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">external_cache</text>
+  <text x="310" y="590" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Places, bookmarks, and lookup history are stored.</text>
+  <text x="310" y="614" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Provider payloads are cached until expires_at.</text>
+  <line x1="700" y1="390" x2="700" y2="444" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="620" y1="450" x2="620" y2="396" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <!-- Rules -->
-  <rect x="40" y="680" width="1200" height="200" rx="12" fill="#ffffff" stroke="#d5dee8" stroke-width="1.5"/>
+  <rect x="40" y="680" width="1200" height="240" rx="12" fill="#ffffff" stroke="#d5dee8" stroke-width="1.5"/>
   <text x="64" y="716" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">Rules this design follows</text>
   <text x="64" y="750" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">1. Routes do not call external APIs. Services do not build HTTP responses. Providers do not know about the database.</text>
   <text x="64" y="778" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">2. A missing city is 404. A dead geocoding provider is 503. A dead weather or country provider is still 200, with that section empty.</text>
-  <text x="64" y="806" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">3. Retry only timeouts and 429, 502, 503, 504. Stop after two retries. Cache geocoding for 24 hours, weather for 30 minutes, countries for 7 days.</text>
-  <text x="64" y="834" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">4. Provider URLs, timeouts, and cache lifetimes come from environment variables. No API key is required for the chosen providers.</text>
-  <text x="64" y="858" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Open-Meteo data is used under CC BY 4.0. countries.dev country data is used under CC BY 4.0. Responses will name these sources.</text>
+  <text x="64" y="806" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">3. Retry only timeouts and HTTP 429, 502, 503, 504. Stop after two retries. Waits are 0.3s, then 0.6s.</text>
+  <text x="64" y="834" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">4. Cache geocoding for 24 hours, weather for 30 minutes, and countries for 7 days. Expired rows are treated as misses.</text>
+  <text x="64" y="862" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">5. Provider URLs, timeouts, retry counts, and cache lifetimes come from environment variables. No API key is required.</text>
+  <text x="64" y="892" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Open-Meteo data is used under CC BY 4.0. countries.dev country data uses GeoNames, CC BY 4.0. API responses name these sources.</text>
 </svg>

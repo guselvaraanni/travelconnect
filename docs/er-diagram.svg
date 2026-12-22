@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="760" viewBox="0 0 1180 760" role="img" aria-labelledby="title desc">
+  <title id="title">TravelConnect entity relationship diagram</title>
+  <desc id="desc">destinations is the parent table. saved_destinations and search_history reference it. external_cache stores provider payloads independently.</desc>
+  <rect width="1180" height="760" fill="#f4f7fb"/>
+  <text x="40" y="48" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="28" font-weight="700">TravelConnect ER diagram</text>
+  <text x="40" y="76" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="15">PostgreSQL tables used by the application.</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c6b7a"/>
+    </marker>
+  </defs>
+
+  <!-- destinations -->
+  <rect x="40" y="120" width="340" height="340" rx="12" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+  <rect x="40" y="120" width="340" height="44" rx="12" fill="#1d4e89"/>
+  <rect x="40" y="148" width="340" height="16" fill="#1d4e89"/>
+  <text x="210" y="148" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">destinations</text>
+  <text x="60" y="190" fill="#1c2834" font-family="Consolas, monospace" font-size="13">PK  id</text>
+  <text x="60" y="214" fill="#1c2834" font-family="Consolas, monospace" font-size="13">UQ  provider_location_id</text>
+  <text x="60" y="238" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    name, admin1</text>
+  <text x="60" y="262" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    country_code, country_name</text>
+  <text x="60" y="286" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    latitude, longitude</text>
+  <text x="60" y="310" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    timezone, elevation_m</text>
+  <text x="60" y="334" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    population</text>
+  <text x="60" y="358" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    created_at, updated_at</text>
+  <text x="60" y="400" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">One row per Open-Meteo location.</text>
+  <text x="60" y="422" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Search upserts by provider id.</text>
+
+  <!-- saved_destinations -->
+  <rect x="500" y="120" width="300" height="220" rx="12" fill="#ffffff" stroke="#0b6e4f" stroke-width="2"/>
+  <rect x="500" y="120" width="300" height="44" rx="12" fill="#0b6e4f"/>
+  <rect x="500" y="148" width="300" height="16" fill="#0b6e4f"/>
+  <text x="650" y="148" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">saved_destinations</text>
+  <text x="520" y="190" fill="#1c2834" font-family="Consolas, monospace" font-size="13">PK  id</text>
+  <text x="520" y="214" fill="#1c2834" font-family="Consolas, monospace" font-size="13">FK  destination_id  UQ</text>
+  <text x="520" y="238" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    note</text>
+  <text x="520" y="262" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    created_at</text>
+  <text x="520" y="300" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">ON DELETE RESTRICT</text>
+  <text x="520" y="322" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">A place can be saved once.</text>
+
+  <!-- search_history -->
+  <rect x="500" y="380" width="300" height="250" rx="12" fill="#ffffff" stroke="#9a6700" stroke-width="2"/>
+  <rect x="500" y="380" width="300" height="44" rx="12" fill="#9a6700"/>
+  <rect x="500" y="408" width="300" height="16" fill="#9a6700"/>
+  <text x="650" y="408" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">search_history</text>
+  <text x="520" y="450" fill="#1c2834" font-family="Consolas, monospace" font-size="13">PK  id</text>
+  <text x="520" y="474" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    query_text</text>
+  <text x="520" y="498" fill="#1c2834" font-family="Consolas, monospace" font-size="13">IX  normalized_query</text>
+  <text x="520" y="522" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    matched_count</text>
+  <text x="520" y="546" fill="#1c2834" font-family="Consolas, monospace" font-size="13">FK  selected_destination_id</text>
+  <text x="520" y="570" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    status</text>
+  <text x="520" y="594" fill="#1c2834" font-family="Consolas, monospace" font-size="13">IX  created_at</text>
+  <text x="520" y="622" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">ON DELETE SET NULL</text>
+
+  <!-- external_cache -->
+  <rect x="860" y="120" width="280" height="250" rx="12" fill="#ffffff" stroke="#9f2d4a" stroke-width="2"/>
+  <rect x="860" y="120" width="280" height="44" rx="12" fill="#9f2d4a"/>
+  <rect x="860" y="148" width="280" height="16" fill="#9f2d4a"/>
+  <text x="1000" y="148" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700">external_cache</text>
+  <text x="880" y="190" fill="#1c2834" font-family="Consolas, monospace" font-size="13">PK  id</text>
+  <text x="880" y="214" fill="#1c2834" font-family="Consolas, monospace" font-size="13">UQ  cache_key</text>
+  <text x="880" y="238" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    provider</text>
+  <text x="880" y="262" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    payload JSON</text>
+  <text x="880" y="286" fill="#1c2834" font-family="Consolas, monospace" font-size="13">IX  expires_at</text>
+  <text x="880" y="310" fill="#1c2834" font-family="Consolas, monospace" font-size="13">    created_at</text>
+  <text x="880" y="344" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">No foreign key.</text>
+  <text x="880" y="366" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">Cache is independent of places.</text>
+
+  <line x1="380" y1="220" x2="494" y2="220" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="400" y="210" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">1 to 0..1</text>
+
+  <line x1="380" y1="400" x2="494" y2="470" stroke="#5c6b7a" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="392" y="448" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="12">1 to many</text>
+
+  <rect x="40" y="660" width="1100" height="64" rx="10" fill="#ffffff" stroke="#d5dee8"/>
+  <text x="60" y="688" fill="#1c2834" font-family="Segoe UI, system-ui, sans-serif" font-size="14">Relationships: saved_destinations.destination_id to destinations.id. search_history.selected_destination_id to destinations.id.</text>
+  <text x="60" y="710" fill="#52606d" font-family="Segoe UI, system-ui, sans-serif" font-size="13">external_cache is not related to destinations. It stores normalized provider JSON until expires_at.</text>
+</svg>
