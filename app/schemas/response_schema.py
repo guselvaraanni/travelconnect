@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pydantic import BaseModel, Field
 
+from datetime import datetime
+
 from app.schemas.country_schema import CountryInfo
 from app.schemas.geocoding_schema import GeoLocation
 from app.schemas.weather_schema import WeatherInfo
@@ -42,3 +44,30 @@ class DestinationSummaryResponse(BaseModel):
     country: CountryInfo | None = None
     weather: WeatherInfo | None = None
     providers: dict[str, ProviderStatus]
+
+
+class SavedDestinationResponse(BaseModel):
+    id: int
+    destination_id: int
+    note: str | None = None
+    created_at: datetime
+    destination: GeoLocation
+
+
+class SavedDestinationListResponse(BaseModel):
+    items: list[SavedDestinationResponse]
+    count: int
+
+
+class SearchHistoryItem(BaseModel):
+    id: int
+    query_text: str
+    matched_count: int
+    selected_destination_id: int | None = None
+    status: str
+    created_at: datetime
+
+
+class SearchHistoryListResponse(BaseModel):
+    items: list[SearchHistoryItem]
+    count: int

@@ -10,6 +10,7 @@ from flask_openapi3 import Info, OpenAPI
 
 from app.config import get_config
 from app.extensions import db, migrate
+from app import models as _models  # noqa: F401  # register tables with SQLAlchemy
 from app.routes import register_blueprints
 from app.utils.error_handlers import (
     make_validation_error_response,

@@ -1,5 +1,11 @@
 """Database models.
 
-Phase 1 configures SQLAlchemy and Flask-Migrate only.
-Concrete tables arrive in Phase 4.
+Importing this package registers every table with SQLAlchemy metadata,
+which Flask-Migrate and db.create_all() both need.
 """
+
+from app.models.destination import Destination
+from app.models.saved_destination import SavedDestination
+from app.models.search_history import SearchHistory
+
+__all__ = ["Destination", "SavedDestination", "SearchHistory"]

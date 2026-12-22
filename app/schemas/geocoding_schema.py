@@ -36,6 +36,7 @@ class OpenMeteoGeocodingResponse(BaseModel):
 class GeoLocation(BaseModel):
     """Normalized location used inside TravelConnect."""
 
+    id: int | None = None
     provider_location_id: int
     name: str
     latitude: float

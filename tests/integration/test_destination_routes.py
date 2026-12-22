@@ -127,7 +127,7 @@ def test_summary_returns_unified_payload(client, monkeypatch):
     monkeypatch.setattr(
         destination_routes,
         "build_destination_summary",
-        lambda city, forecast_days=3: _summary_payload(),
+        lambda city=None, destination_id=None, forecast_days=3: _summary_payload(),
     )
 
     response = client.get("/api/v1/destinations/summary?city=Chennai")
@@ -158,7 +158,7 @@ def test_summary_partial_failure_still_returns_200(client, monkeypatch):
     monkeypatch.setattr(
         destination_routes,
         "build_destination_summary",
-        lambda city, forecast_days=3: partial,
+        lambda city=None, destination_id=None, forecast_days=3: partial,
     )
 
     response = client.get("/api/v1/destinations/summary?city=Chennai")

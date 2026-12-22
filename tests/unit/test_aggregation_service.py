@@ -59,7 +59,7 @@ def app_ctx(app):
 def test_summary_combines_all_providers(app_ctx, monkeypatch):
     monkeypatch.setattr(
         aggregation_service,
-        "search_destinations",
+        "resolve_destinations",
         lambda city, count=10: [_chennai()],
     )
     monkeypatch.setattr(
@@ -88,7 +88,7 @@ def test_summary_combines_all_providers(app_ctx, monkeypatch):
 def test_summary_keeps_destination_when_weather_fails(app_ctx, monkeypatch):
     monkeypatch.setattr(
         aggregation_service,
-        "search_destinations",
+        "resolve_destinations",
         lambda city, count=10: [_chennai()],
     )
 
@@ -114,7 +114,7 @@ def test_summary_keeps_destination_when_weather_fails(app_ctx, monkeypatch):
 def test_summary_keeps_destination_when_country_fails(app_ctx, monkeypatch):
     monkeypatch.setattr(
         aggregation_service,
-        "search_destinations",
+        "resolve_destinations",
         lambda city, count=10: [_chennai()],
     )
     monkeypatch.setattr(
