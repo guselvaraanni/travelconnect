@@ -11,7 +11,10 @@ from flask_openapi3 import Info, OpenAPI
 from app.config import get_config
 from app.extensions import db, migrate
 from app.routes import register_blueprints
-from app.utils.error_handlers import register_error_handlers
+from app.utils.error_handlers import (
+    make_validation_error_response,
+    register_error_handlers,
+)
 from app.utils.logger import configure_logging, get_logger
 
 
@@ -26,12 +29,14 @@ def create_app(config_name: str | None = None) -> OpenAPI:
             version="0.1.0",
             description=(
                 "Travel information aggregation API. "
-                "Integrates Open-Meteo and countries.dev; destination routes arrive in Phase 3."
+                "Search a city, then combine geography, weather, and country data."
             ),
         ),
         doc_prefix="/docs",
         # Swagger UI is enough for local exploration during early phases.
         doc_ui=True,
+        validation_error_status=422,
+        validation_error_callback=make_validation_error_response,
     )
     app.config.from_object(config)
 
